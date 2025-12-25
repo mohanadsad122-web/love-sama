@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة رومانسية</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Arial', sans-serif;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: bgChange 20s infinite alternate;
+    }
+
+    @keyframes bgChange {
+        0% {background: linear-gradient(to right, #ffafbd, #ffc3a0);}
+        50% {background: linear-gradient(to right, #a18cd1, #fbc2eb);}
+        100% {background: linear-gradient(to right, #ff9a9e, #fad0c4);}
+    }
+
+    .overlay, .question-box, .message-box {
+        position: absolute;
+        text-align: center;
+        color: white;
+        animation: fadeIn 1.5s;
+        z-index: 10;
+    }
+
+    .overlay h1 {
+        font-size: 2.5em;
+        margin-bottom: 20px;
+    }
+
+    .btn {
+        background-color: #ff4b5c;
+        border: none;
+        padding: 15px 30px;
+        color: white;
+        font-size: 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: transform 0.2s;
+    }
+
+    .btn:hover {transform: scale(1.1);}
+
+    .question-box, .message-box {
+        background-color: rgba(0,0,0,0.6);
+        padding: 30px;
+        border-radius: 20px;
+        max-width: 600px;
+        line-height: 1.8;
+        display: none;
+        color: #fff;
+    }
+
+    .heart {
+        color: #ff4b5c;
+        font-size: 3em;
+        animation: beat 1s infinite;
+        display: inline-block;
+        margin: 10px 0;
+    }
+
+    @keyframes fadeIn {from {opacity:0;} to{opacity:1;}}
+    @keyframes beat {0%,100%{transform:scale(1);}50%{transform:scale(1.5);}}
+
+    /* ورود تتساقط */
+    .flower {
+        position: absolute;
+        top: -50px;
+        font-size: 20px;
+        color: #ff4b5c;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {transform: translateY(110vh) rotate(360deg);}
+    }
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay">
+    <h1>مرحبا بك حبيبتي 🌹</h1>
+    <button class="btn" onclick="startQuestions()">ادخلي هنا</button>
+</div>
+
+<div class="question-box" id="questionBox">
+    <p id="questionText"></p>
+    <button class="btn" onclick="nextQuestion()">نعم ❤</button>
+</div>
+
+<div class="message-box" id="messageBox">
+    <p id="finalMessage"></p>
+    <div class="heart">❤</div>
+</div>
+
+<script>
+let questions = [
+    "أنتِ سما؟",
+    "أم العيال؟",
+    "قرت عيني؟",
+    "تحبين مهند؟",
+    "شكد تحبينة؟",
+    "ما اهتم"
+];
+
+let index = 0;
+let finalText = `أحبج موت سمسمي ❤
+رقت بوصف جمالك الأقوال وراتك فافتنت بك الغزل وهب الآلة بك الجمال تجملا
+حتى كانك للجمال ولقد أراك كسيت أجمل منظر ومع الجمال سكينة ووقار
+والله ما طلعت شمس ولا غربت وحبك مقرون بانفاسي
+رجل وما قبل استسلمت لفارس مالي أمام عيونها استسلم`;
+
+function startQuestions() {
+    document.getElementById('overlay').style.display = 'none';
+    document.getElementById('questionBox').style.display = 'block';
+    showQuestion();
+}
+
+function showQuestion() {
+    document.getElementById('questionText').innerText = questions[index];
+}
+
+function nextQuestion() {
+    index++;
+    if(index < questions.length){
+        showQuestion();
+    } else {
+        showFinalMessage();
+    }
+}
+
+function showFinalMessage() {
+    document.getElementById('questionBox').style.display = 'none';
+    let messageBox = document.getElementById('messageBox');
+    messageBox.style.display = 'block';
+    typeWriter(finalText, 0);
+}
+
+// الكتابة حرف حرف
+function typeWriter(text, i) {
+    if(i < text.length){
+        document.getElementById('finalMessage').innerHTML += text.charAt(i);
+        i++;
+        setTimeout(() => typeWriter(text, i), 50);
+    }
+}
+
+// إنشاء ورود متساقطة
+function createFlowers() {
+    for(let i=0; i<30; i++){
+        let flower = document.createElement('div');
+        flower.className = 'flower';
+        flower.style.left = Math.random()*100 + 'vw';
+        flower.style.fontSize = (10 + Math.random()*20) + 'px';
+        flower.style.animationDuration = (5 + Math.random()*5) + 's';
+        flower.innerText = '🌹';
+        document.body.appendChild(flower);
+    }
+}
+
+createFlowers();
+setInterval(createFlowers, 5000); // إضافة ورود جديدة كل 5 ثواني
+</script>
+
+</body>
+</html>
